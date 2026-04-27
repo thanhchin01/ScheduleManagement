@@ -1,0 +1,250 @@
+// ===== ADMIN SCSS (Bootstrap 5 base) =====
+
+// 1. Override Bootstrap variables trước khi import
+$primary:       #16a34a;  // Green 600
+$secondary:     #64748b;  // Slate 500
+$success:       #22c55e;
+$danger:        #ef4444;
+$warning:       #f59e0b;
+$info:          #3b82f6;
+$light:         #f8fafc;
+$dark:          #1e293b;
+$body-bg:       #f1f5f9;
+$body-color:    #334155;
+$border-radius: 0.625rem;  // 10px - bo góc nhẹ
+
+$font-family-sans-serif: 'Inter', system-ui, sans-serif;
+
+// 2. Import Bootstrap
+@import "bootstrap/scss/bootstrap";
+
+// ===== ADMIN CUSTOM STYLES =====
+
+// Sidebar
+.admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: $dark;
+    transition: width 0.25s ease;
+
+    .sidebar-brand {
+        padding: 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+        .brand-badge {
+            font-size: 0.65rem;
+            background: $primary;
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+    }
+
+    .nav-section-title {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: rgba(255,255,255,0.35);
+        padding: 1rem 1.25rem 0.5rem;
+    }
+
+    .admin-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 1.25rem;
+        color: rgba(255,255,255,0.65);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 0;
+        transition: all 0.15s ease;
+        border-left: 3px solid transparent;
+
+        i { width: 16px; text-align: center; opacity: 0.7; }
+
+        &:hover {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+            i { opacity: 1; }
+        }
+
+        &.active {
+            background: rgba($primary, 0.15);
+            color: lighten($primary, 25%);
+            border-left-color: $primary;
+            font-weight: 600;
+            i { opacity: 1; }
+        }
+
+        .badge-count {
+            margin-left: auto;
+            background: $danger;
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+    }
+}
+
+// Topbar
+.admin-topbar {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 1.5rem;
+    height: 60px;
+
+    .search-box {
+        background: $light;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 0.4rem 1rem;
+        font-size: 0.875rem;
+        min-width: 240px;
+
+        &:focus { outline: none; border-color: $primary; }
+    }
+}
+
+// Stats cards
+.stat-card {
+    background: #fff;
+    border-radius: $border-radius;
+    padding: 1.5rem;
+    border: 1px solid #e2e8f0;
+    transition: box-shadow 0.2s ease;
+
+    &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+    }
+    .stat-value {
+        font-size: 1.875rem;
+        font-weight: 700;
+        color: $dark;
+        line-height: 1;
+    }
+    .stat-label { font-size: 0.8125rem; color: $secondary; margin-top: 4px; }
+    .stat-change {
+        font-size: 0.75rem;
+        font-weight: 600;
+        &.up   { color: $success; }
+        &.down { color: $danger; }
+    }
+}
+
+// Admin Table
+.admin-table {
+    background: #fff;
+    border-radius: $border-radius;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+
+    thead th {
+        background: $light;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: $secondary;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 0.875rem 1rem;
+    }
+
+    tbody td {
+        font-size: 0.875rem;
+        padding: 0.875rem 1rem;
+        vertical-align: middle;
+        border-bottom: 1px solid #f1f5f9;
+        color: $body-color;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: #f8fafc; }
+}
+
+// Status badges
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    &::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+
+    &.status-active   { background: #dcfce7; color: #16a34a; }
+    &.status-pending  { background: #fef9c3; color: #ca8a04; }
+    &.status-rejected { background: #fee2e2; color: #dc2626; }
+    &.status-inactive { background: #f1f5f9; color: #64748b; }
+}
+
+// Page header
+.admin-page-header {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1.25rem 1.5rem;
+
+    .page-title { font-size: 1.25rem; font-weight: 700; color: $dark; margin: 0; }
+    .breadcrumb { font-size: 0.75rem; margin: 0; }
+}
+
+// Chart card
+.chart-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: $border-radius;
+    padding: 1.5rem;
+}
+
+// Avatar
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+
+    &.avatar-sm  { width: 32px; height: 32px; font-size: 0.75rem; }
+    &.avatar-md  { width: 40px; height: 40px; font-size: 0.875rem; }
+    &.avatar-lg  { width: 48px; height: 48px; font-size: 1rem; }
+}
+
+// Utility overrides
+.text-primary { color: $primary !important; }
+.bg-primary   { background-color: $primary !important; }
+.btn-primary  { background-color: $primary; border-color: $primary; }
+.btn-primary:hover { background-color: darken($primary, 8%); border-color: darken($primary, 8%); }
+
+// Senior Refactor Utilities
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.btn-xs { padding: 0.2rem 0.5rem; font-size: 0.7rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.chart-wrapper { position: relative; width: 100%; }

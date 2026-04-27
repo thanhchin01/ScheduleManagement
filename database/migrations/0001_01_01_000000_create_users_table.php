@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
+            $table->string('full_name'); // Họ tên đầy đủ của người dùng
+            $table->string('email')->unique(); // Email dùng để đăng nhập
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            $table->string('password'); // Mật khẩu đã mã hóa
+            $table->string('phone', 20)->unique()->nullable(); // Số điện thoại (để liên lạc/OTP)
+            $table->text('avatar_url')->nullable(); // Đường dẫn ảnh đại diện
+            $table->integer('loyalty_points')->default(0); // Điểm tích lũy khi sử dụng dịch vụ
+            $table->boolean('is_active')->default(true); // Trạng thái tài khoản (đang hoạt động/khóa)
             $table->rememberToken();
             $table->timestamps();
         });
