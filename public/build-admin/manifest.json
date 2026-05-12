@@ -1,0 +1,23 @@
+{
+  "resources/js/admin/app.js": {
+    "file": "assets/app-JxiTW3bm.js",
+    "name": "app",
+    "src": "resources/js/admin/app.js",
+    "isEntry": true
+  },
+  "resources/js/sale.js": {
+    "file": "assets/sale-DH8y2yo0.js",
+    "name": "sale",
+    "src": "resources/js/sale.js",
+    "isEntry": true
+  },
+  "resources/scss/admin/app.scss": {
+    "file": "assets/app-CrxB7WNc.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/scss/admin/app.scss",
+    "isEntry": true
+  }
+}

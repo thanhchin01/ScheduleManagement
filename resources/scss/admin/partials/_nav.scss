@@ -1,0 +1,88 @@
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    background: rgba(244, 247, 251, 0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.admin-topbar__left,
+.admin-topbar__right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.admin-topbar__toggle,
+.admin-topbar__icon {
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 16px;
+    background: #fff;
+    color: $text-main;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
+}
+
+.admin-topbar__toggle {
+    border: 0;
+}
+
+.admin-topbar__eyebrow {
+    margin: 0 0 0.2rem;
+    color: $text-muted;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.admin-topbar__title {
+    margin: 0;
+    font-family: $font-heading;
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+.admin-topbar__date {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: $text-muted;
+    font-size: 0.92rem;
+}
+
+.admin-topbar__icon .badge {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.15rem;
+}
+
+@media (max-width: 991.98px) {
+    .admin-topbar {
+        padding: 1rem 1.25rem;
+    }
+
+    .admin-topbar__date {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admin-topbar__title {
+        font-size: 1.15rem;
+    }
+}
